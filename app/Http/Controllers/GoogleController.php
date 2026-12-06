@@ -72,7 +72,13 @@ class GoogleController extends Controller
                 ->with('success', 'Selamat datang, ' . $user->name . '!');
         }
 
-        return redirect()->route('barang.index')
-            ->with('success', 'Selamat datang, ' . $user->name . '!');
+        if($user->level === 'user') {
+            return redirect()->route('user.beranda')
+                ->with('success', 'Selamat datang, '.$user->name . '!');
+        }
+        Auth::logout();
+
+        return redirect()->route('login')
+            ->with('error', 'Level akun tidak dikenali.');
     }
 }

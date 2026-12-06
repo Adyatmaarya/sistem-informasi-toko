@@ -14,7 +14,15 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => \App\Http\Middleware\Admin::class,
+            'user' => \App\Http\Middleware\User::class,
         ]);
+
+        // Tujuan pengguna yang sudah login saat membuka halaman khusus tamu (mis. /login)
+        $middleware->redirectUsersTo(function (Request $request) {
+            return $request->user()?->level === 'admin'
+                ? route('dashboard')
+                : route('user.beranda');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -14,9 +13,7 @@
 <body>
 
     <header class="admin-header">
-
-        {{-- LOGO SITOKO --}}
-        <a href="{{ Auth::check() && Auth::user()->level === 'admin' ? url('/dashboard') : (Auth::check() ? url('/barang') : route('login')) }}"
+        <a href="{{ Auth::check() ? url('/dashboard') : route('login') }}"
             class="admin-brand">
 
             <div class="brand-icon">S</div>
@@ -29,13 +26,11 @@
             </div>
         </a>
 
-        {{-- NAVBAR --}}
         <nav class="admin-navbar">
             <ul>
 
                 @auth
 
-                    {{-- NAVBAR ADMIN --}}
                     @if (Auth::user()->level === 'admin')
 
                         <li>
@@ -72,38 +67,6 @@
                                 Transaksi
                             </a>
                         </li>
-
-                    {{-- NAVBAR USER --}}
-                    @elseif (Auth::user()->level === 'user')
-
-                        <li>
-                            <a href="{{ url('/barang') }}"
-                                class="{{ request()->is('barang*') ? 'active' : '' }}">
-                                Barang
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="{{ url('/kategori') }}"
-                                class="{{ request()->is('kategori*') ? 'active' : '' }}">
-                                Kategori
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="{{ url('/pelanggan') }}"
-                                class="{{ request()->is('pelanggan*') ? 'active' : '' }}">
-                                Pelanggan
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="{{ url('/transaksi') }}"
-                                class="{{ request()->is('transaksi*') ? 'active' : '' }}">
-                                Transaksi
-                            </a>
-                        </li>
-
                     @endif
 
                 @endauth
@@ -111,7 +74,6 @@
             </ul>
         </nav>
 
-        {{-- NOTIFIKASI DAN LOGIN / PENGGUNA --}}
         <div class="admin-header-actions">
 
             @auth

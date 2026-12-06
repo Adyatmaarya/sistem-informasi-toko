@@ -8,6 +8,9 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\User\BerandaController;
+use App\Http\Controllers\User\BarangController as UserBarangController;
+use App\Http\Controllers\User\KeranjangController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -28,7 +31,7 @@ Route::middleware(['guest'])->group(function () {
 
 });
 
-// Route untuk admin dan user yang sudah login
+// ROUTE UNTUK SEMUA PENGGUNA YANG SUDAH LOGIN
 Route::middleware(['auth'])->group(function () {
 
     // Menandai notifikasi sebagai sudah dibaca
@@ -42,6 +45,44 @@ Route::middleware(['auth'])->group(function () {
         return back();
     })->name('notifications.read');
 
+});
+
+// ROUTE KHUSUS USER
+Route::middleware(['auth', 'user'])
+    ->prefix('user')
+    ->name('user.')
+    ->group(function () {
+
+        Route::get('/beranda', [BerandaController::class, 'index'])
+            ->name('beranda');
+
+        Route::get('/barang', [UserBarangController::class, 'index'])
+            ->name('barang');
+
+        // KERANJANG
+        Route::get('/keranjang', [KeranjangController::class, 'index'])
+            ->name('keranjang');
+
+        Route::post('/keranjang/tambah/{id}', [KeranjangController::class, 'tambah'])
+            ->whereNumber('id')
+            ->name('keranjang.tambah');
+
+        Route::post('/keranjang/ubah/{id}', [KeranjangController::class, 'ubah'])
+            ->whereNumber('id')
+            ->name('keranjang.ubah');
+
+        Route::delete('/keranjang/hapus/{id}', [KeranjangController::class, 'hapus'])
+            ->whereNumber('id')
+            ->name('keranjang.hapus');
+
+    });
+
+// ROUTE KHUSUS ADMIN
+Route::middleware(['auth', 'admin'])->group(function () {
+
+    // DASHBOARD
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
     // BARANG
     Route::get('/barang', [BarangController::class, 'index'])
@@ -50,51 +91,25 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/barang/search', [BarangController::class, 'search'])
         ->name('barang.search');
 
-    // KATEGORI
-    Route::get('/kategori', [KategoriController::class, 'index'])
-        ->name('kategori.index');
-
-    // PELANGGAN
-    Route::get('/pelanggan', [PelangganController::class, 'index'])
-        ->name('pelanggan.index');
-
-    // TRANSAKSI
-    Route::get('/transaksi', [TransaksiController::class, 'index'])
-        ->name('transaksi.index');
-
-    // STRUK TRANSAKSI
-    Route::get('/transaksi/{id}/struk', [TransaksiController::class, 'show'])
-        ->whereNumber('id')
-        ->name('transaksi.struk');
-
-});
-
-// Route khusus admin
-Route::middleware(['auth', 'admin'])->group(function () {
-
-    // DASHBOARD
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
-
-    // TAMBAH BARANG
     Route::get('/barang/create', [BarangController::class, 'create'])
         ->name('barang.create');
 
     Route::post('/barang', [BarangController::class, 'store'])
         ->name('barang.store');
 
-    // EDIT BARANG
     Route::get('/barang/edit/{id}', [BarangController::class, 'edit'])
         ->name('barang.edit');
 
     Route::post('/barang/update/{id}', [BarangController::class, 'update'])
         ->name('barang.update');
 
-    // HAPUS BARANG
     Route::delete('/barang/delete/{id}', [BarangController::class, 'destroy'])
         ->name('barang.destroy');
 
-    // KATEGORI (hanya admin)
+    // KATEGORI
+    Route::get('/kategori', [KategoriController::class, 'index'])
+        ->name('kategori.index');
+
     Route::get('/kategori/create', [KategoriController::class, 'create'])
         ->name('kategori.create');
 
@@ -110,7 +125,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/kategori/delete/{id}', [KategoriController::class, 'destroy'])
         ->name('kategori.destroy');
 
-    // PELANGGAN (hanya admin)
+    // PELANGGAN
+    Route::get('/pelanggan', [PelangganController::class, 'index'])
+        ->name('pelanggan.index');
+
     Route::get('/pelanggan/create', [PelangganController::class, 'create'])
         ->name('pelanggan.create');
 
@@ -125,5 +143,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::delete('/pelanggan/delete/{id}', [PelangganController::class, 'destroy'])
         ->name('pelanggan.destroy');
+
+    // TRANSAKSI
+    Route::get('/transaksi', [TransaksiController::class, 'index'])
+        ->name('transaksi.index');
+
+    // STRUK TRANSAKSI
+    Route::get('/transaksi/{id}/struk', [TransaksiController::class, 'show'])
+        ->whereNumber('id')
+        ->name('transaksi.struk');
 
 });
