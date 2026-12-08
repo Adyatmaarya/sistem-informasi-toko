@@ -24,7 +24,7 @@
         </div>
 
         @if ($admin)
-            <a href="{{ route('pelanggans.create') }}" class="btn btn-primary">+ Tambah Pelanggan</a>
+            <a href="{{ route('pelanggan.create') }}" class="btn btn-primary">+ Tambah Pelanggan</a>
         @endif
     </div>
 
@@ -49,6 +49,7 @@
                         <th>ID PELANGGAN</th>
                         <th>NAMA PELANGGAN</th>
                         <th>NO. TELEPON / WA</th>
+                        <th>EMAIL</th>
                         <th>ALAMAT DOMISILI</th>
                         <th class="kanan">TOTAL BELANJA</th>
                         @if ($admin)
@@ -64,6 +65,7 @@
                             <td class="mono">{{ $item->kode }}</td>
                             <td><strong>{{ $item->nama_pelanggan }}</strong></td>
                             <td class="mono">{{ $item->no_hp }}</td>
+                            <td>{{ $item->email ?? '-' }}</td>
                             <td class="muted">{{ $item->alamat }}</td>
                             <td class="kanan mono tebal">
                                 Rp {{ number_format($item->total_belanja ?? 0, 0, ',', '.') }}
@@ -84,7 +86,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ $admin ? 7 : 6 }}" class="kategori-empty">
+                            <td colspan="{{ $admin ? 8 : 7 }}" class="kategori-empty">
                                 Data pelanggan tidak ditemukan.
                             </td>
                         </tr>

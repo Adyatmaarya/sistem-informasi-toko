@@ -95,6 +95,7 @@ class PelangganController extends Controller
             'nama_pelanggan' => 'required|string|max:255',
             'no_hp' => ['required', 'regex:/^[0-9+\-\s]{8,20}$/'],
             'alamat' => 'required|string|max:1000',
+            'email' =>'nullable|email|max:255'
         ];
     }
 

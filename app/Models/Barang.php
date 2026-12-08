@@ -13,7 +13,9 @@ class Barang extends Model
         'nama_barang',
         'kategori',
         'harga',
-        'gambar'
+        'gambar',
+        'stok',
+        'tanggal_masuk'
     ];
 
     protected $dates = ['tanggal_masuk'];

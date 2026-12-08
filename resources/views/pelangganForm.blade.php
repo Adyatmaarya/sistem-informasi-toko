@@ -48,6 +48,17 @@
             </div>
 
             <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" name="email"
+                    value="{{ old('email', $pelanggan->email) }}"
+                    placeholder="Contoh: sitoko@mail.com" required>
+
+                @error('email')
+                    <p class="error-message">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="form-group">
                 <label for="alamat">Alamat Domisili</label>
                 <textarea id="alamat" name="alamat" rows="3"
                     placeholder="Masukkan alamat domisili" required>{{ old('alamat', $pelanggan->alamat) }}</textarea>

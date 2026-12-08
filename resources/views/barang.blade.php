@@ -72,16 +72,16 @@
     {{-- DAFTAR PRODUK --}}
     <div class="product-grid">
 
-        @if ($data_barang->count() > 0)
+        @if ($daftar_barang->count() > 0)
 
-            @foreach ($data_barang as $barang)
+            @foreach ($daftar_barang as $barang)
 
                 <div class="product-card">
 
                     <div class="product-image">
                         @if ($barang->gambar)
                             <img
-                                src="{{ asset('storage/gambar-barang/' . $barang->gambar) }}"
+                                src="{{ asset('storage/' . $barang->gambar) }}"
                                 alt="Gambar {{ $barang->nama_barang }}"
                             >
                         @else
@@ -157,9 +157,9 @@
     </div>
 
     {{-- PAGINATION --}}
-    @if ($data_barang->hasPages())
+    @if ($daftar_barang->hasPages())
         <div class="pagination">
-            {{ $data_barang->links() }}
+            {{ $daftar_barang->links() }}
         </div>
     @endif
 </div>

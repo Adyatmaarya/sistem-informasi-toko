@@ -14,7 +14,7 @@ class Pelanggan extends Model
 
     protected $table = 'pelanggan';
 
-    protected $fillable = ['nama_pelanggan', 'no_hp', 'alamat'];
+    protected $fillable = ['nama_pelanggan', 'no_hp','email', 'alamat'];
 
     public function transaksi(): HasMany
     {

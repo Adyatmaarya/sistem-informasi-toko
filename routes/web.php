@@ -133,24 +133,25 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/transaksi/{id}/struk', [TransaksiController::class, 'show'])
         ->whereNumber('id')
         ->name('transaksi.struk');
+    
+    Route::get('/kategori', [KategoriController::class, 'index'])
+    ->name('kategori.index');
+
+    Route::get('/kategori/create', [KategoriController::class, 'create'])
+        ->name('kategori.create');
+
+    Route::post('/kategori', [KategoriController::class, 'store'])
+        ->name('kategori.store');
+
+    Route::get('/kategori/edit/{id}', [KategoriController::class, 'edit'])
+        ->name('kategori.edit');
+
+    Route::post('/kategori/update/{id}', [KategoriController::class, 'update'])
+        ->name('kategori.update');
+
+    Route::delete('/kategori/delete/{id}', [KategoriController::class, 'destroy'])
+        ->name('kategori.destroy');
 
 });
 
 // KATEGORI
-Route::get('/kategori', [KategoriController::class, 'index'])
-    ->name('kategori.index');
-
-Route::get('/kategori/create', [KategoriController::class, 'create'])
-    ->name('kategori.create');
-
-Route::post('/kategori', [KategoriController::class, 'store'])
-    ->name('kategori.store');
-
-Route::get('/kategori/edit/{id}', [KategoriController::class, 'edit'])
-    ->name('kategori.edit');
-
-Route::post('/kategori/update/{id}', [KategoriController::class, 'update'])
-    ->name('kategori.update');
-
-Route::delete('/kategori/delete/{id}', [KategoriController::class, 'destroy'])
-    ->name('kategori.destroy');

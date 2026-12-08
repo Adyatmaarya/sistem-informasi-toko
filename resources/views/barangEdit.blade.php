@@ -24,8 +24,10 @@
         method="POST"
         action="{{ route('barang.update', $barang->id) }}"
         novalidate
+        enctype="multipart/form-data"
     >
         @csrf
+        @method('PUT')
 
         <div class="form-barang-body">
 
