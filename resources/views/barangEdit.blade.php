@@ -23,7 +23,6 @@
     <form
         method="POST"
         action="{{ route('barang.update', $barang->id) }}"
-        enctype="multipart/form-data"
         novalidate
     >
         @csrf

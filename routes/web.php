@@ -100,30 +100,11 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/barang/edit/{id}', [BarangController::class, 'edit'])
         ->name('barang.edit');
 
-    Route::post('/barang/update/{id}', [BarangController::class, 'update'])
+    Route::put('/barang/update/{id}', [BarangController::class, 'update'])
         ->name('barang.update');
 
     Route::delete('/barang/delete/{id}', [BarangController::class, 'destroy'])
         ->name('barang.destroy');
-
-    // KATEGORI
-    Route::get('/kategori', [KategoriController::class, 'index'])
-        ->name('kategori.index');
-
-    Route::get('/kategori/create', [KategoriController::class, 'create'])
-        ->name('kategori.create');
-
-    Route::post('/kategori', [KategoriController::class, 'store'])
-        ->name('kategori.store');
-
-    Route::get('/kategori/edit/{id}', [KategoriController::class, 'edit'])
-        ->name('kategori.edit');
-
-    Route::post('/kategori/update/{id}', [KategoriController::class, 'update'])
-        ->name('kategori.update');
-
-    Route::delete('/kategori/delete/{id}', [KategoriController::class, 'destroy'])
-        ->name('kategori.destroy');
 
     // PELANGGAN
     Route::get('/pelanggan', [PelangganController::class, 'index'])
@@ -154,3 +135,22 @@ Route::middleware(['auth', 'admin'])->group(function () {
         ->name('transaksi.struk');
 
 });
+
+// KATEGORI
+Route::get('/kategori', [KategoriController::class, 'index'])
+    ->name('kategori.index');
+
+Route::get('/kategori/create', [KategoriController::class, 'create'])
+    ->name('kategori.create');
+
+Route::post('/kategori', [KategoriController::class, 'store'])
+    ->name('kategori.store');
+
+Route::get('/kategori/edit/{id}', [KategoriController::class, 'edit'])
+    ->name('kategori.edit');
+
+Route::post('/kategori/update/{id}', [KategoriController::class, 'update'])
+    ->name('kategori.update');
+
+Route::delete('/kategori/delete/{id}', [KategoriController::class, 'destroy'])
+    ->name('kategori.destroy');

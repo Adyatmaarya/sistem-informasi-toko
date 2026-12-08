@@ -24,7 +24,7 @@
         </div>
 
         @if ($admin)
-            <a href="{{ route('pelanggan.create') }}" class="btn btn-primary">+ Tambah Pelanggan</a>
+            <a href="{{ route('pelanggans.create') }}" class="btn btn-primary">+ Tambah Pelanggan</a>
         @endif
     </div>
 

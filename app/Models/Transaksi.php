@@ -35,7 +35,7 @@ class Transaksi extends Model
         ];
     }
 
-    public function pelanggan(): BelongsTo
+    public function pelanggans(): BelongsTo
     {
         return $this->belongsTo(Pelanggan::class, 'pelanggan_id');
     }

@@ -21,7 +21,7 @@
             <div class="brand-text">
                 <span class="brand-name">SITOKO</span>
                 <span class="brand-description">
-                    Sistem Informasi Toko
+                    Sistem Informassi Tokoo
                 </span>
             </div>
         </a>

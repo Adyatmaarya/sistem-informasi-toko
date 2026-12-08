@@ -13,8 +13,6 @@ class Barang extends Model
         'nama_barang',
         'kategori',
         'harga',
-        'stok',
-        'tanggal_masuk',
         'gambar'
     ];
 

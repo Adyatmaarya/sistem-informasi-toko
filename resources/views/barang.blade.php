@@ -81,7 +81,7 @@
                     <div class="product-image">
                         @if ($barang->gambar)
                             <img
-                                src="{{ asset('storage/' . $barang->gambar) }}"
+                                src="{{ asset('storage/gambar-barang/' . $barang->gambar) }}"
                                 alt="Gambar {{ $barang->nama_barang }}"
                             >
                         @else

@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'user' => \App\Http\Middleware\User::class,
         ]);
 
+        $middleware->trustProxies(at: '*');
+
         // Tujuan pengguna yang sudah login saat membuka halaman khusus tamu (mis. /login)
         $middleware->redirectUsersTo(function (Request $request) {
             return $request->user()?->level === 'admin'

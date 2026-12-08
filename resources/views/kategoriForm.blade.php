@@ -21,7 +21,6 @@
 
     <form method="POST" novalidate
         action="{{ $kategori->exists ? route('kategori.update', $kategori->id) : route('kategori.store') }}">
-        @csrf
 
         <div class="form-barang-body">
             <div class="form-group">

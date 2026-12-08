@@ -32,9 +32,9 @@ class BarangController extends Controller
             );
         }
 
-        $data_barang = $query->paginate($batas)->withQueryString();
+        $daftar_barang = $query->paginate($batas)->withQueryString();
 
-        $no = $batas * ($data_barang->currentPage() - 1) + 1;
+        $no = $batas * ($daftar_barang->currentPage() - 1) + 1;
 
         $kategori = Barang::select('kategori')
             ->distinct()
@@ -46,7 +46,7 @@ class BarangController extends Controller
         $harga_terendah = Barang::min('harga');
 
         return view('barang', compact(
-            'data_barang',
+            'daftar_barang',
             'no',
             'jumlah_barang',
             'kategori',

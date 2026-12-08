@@ -94,7 +94,7 @@
                             <td class="muted">
                                 {{ $item->waktu_lengkap->locale('id')->translatedFormat('d M Y, H:i') }}
                             </td>
-                            <td><strong>{{ $item->pelanggan->nama_pelanggan ?? '-' }}</strong></td>
+                            <td><strong>{{ $item->pelanggan->nama_pelanggan }}</strong></td>
                             <td class="muted">{{ $item->kasir ?? '-' }}</td>
                             <td class="kanan mono tebal">{{ $rp($item->total) }}</td>
                             <td class="tengah">

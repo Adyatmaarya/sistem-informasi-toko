@@ -16,7 +16,7 @@ class TransaksiController extends Controller
             $metode = null;
         }
 
-        $query = Transaksi::with('pelanggan')
+        $query = Transaksi::query()
             ->orderByDesc('tanggal')
             ->orderByDesc('waktu')
             ->orderByDesc('id');
